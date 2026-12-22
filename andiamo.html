@@ -90,7 +90,7 @@ footer{padding-block:24px;font-size:15px;font-weight:550}
 #flota a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}#flota a:hover{background:color-mix(in srgb,var(--paper) 16%,transparent)}#flota :focus-visible{outline-color:var(--paper);outline-offset:-4px}
 .foot .btn{white-space:nowrap;flex:none}@media(min-width:861px) and (max-width:1180px){.foot .types{gap:5px;flex-wrap:nowrap}.foot .types button{padding:0 12px;font-size:15px;white-space:nowrap}.foot .btn{padding:0 20px}}
 nav{justify-content:center}nav a:first-child{margin:0}
-#word{--wb:104px;bottom:var(--wb);transition:transform .9s cubic-bezier(.16,1,.3,1)}.ini #word{z-index:1;transform:translateY(calc(-50svh + var(--wb) + 50%))}.ini #noche{display:none}
+#word span{flex:none}#word{--wb:104px;bottom:var(--wb);transition:transform .9s cubic-bezier(.16,1,.3,1)}.ini #word{z-index:1;transform:translateY(calc(-50svh + var(--wb) + 50%))}.ini #noche{display:none}
 #que{font-weight:750;font-size:20px;width:100%;display:none}.ini #que{display:block}.ini .foot{align-items:flex-end}
 #lugar{padding-top:0}.esp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,72px)}
 .esp figure{margin:0;grid-column:span 7;border-radius:28px;overflow:clip;background:var(--bg);display:flex;flex-direction:column}
@@ -100,7 +100,7 @@ nav{justify-content:center}nav a:first-child{margin:0}
 .esp figcaption{padding:22px 28px 28px}.esp h3{font-size:clamp(26px,3vw,40px);line-height:1;margin-bottom:8px}.esp p{font-weight:550;max-width:32em}
 #pit{display:block;width:100%;aspect-ratio:64/52;border-radius:28px;background:color-mix(in srgb,var(--ink) 10%,transparent);touch-action:pan-y;cursor:grab}
 .plan .types{margin-top:4px}.tot h3{font-size:clamp(24px,2.6vw,36px)}
-@media(max-width:860px){nav a:first-child{font-size:17px}#word{--wb:270px}#que{text-align:center}.ini .foot{align-items:stretch}.esp figure,.esp figure:nth-child(n){grid-column:1/-1}}
+@media(max-width:860px){nav a:first-child{font-size:17px}#word{--wb:212px;letter-spacing:.012em}.foot .btn{display:none}#que{text-align:center}.ini .foot{align-items:stretch}.esp figure,.esp figure:nth-child(n){grid-column:1/-1}}
 </style></head><body class="ini">
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="flota"><a href="#top">Inicio</a><a href="#consulta">Consultar fecha</a></div>
@@ -174,13 +174,13 @@ vec2 map(vec3 p){return M<2.5?torta(p*.95)/vec2(.95,1.):foco(p);}
 // fondos
 vec3 tono(float k){return k<.2?vec3(1.):k<.4?A:k<.6?vec3(.16,.66,.86):k<.8?vec3(1.,.45,.66):I;}
 vec4 papel(vec4 o,vec2 p,float m){
-  for(int j=0;j<2;j++){float fj=float(j),n=4.6+fj*2.2;vec2 g=p*n;g.x+=fj*3.7+.35*sin(T*.7+p.y*2.+fj);g.y+=T*(.75+fj*.35);vec2 id=floor(g),f=fract(g)-.5;
+  for(int j=0;j<2;j++){if(j==1&&R.x<R.y)break;float fj=float(j),n=4.6+fj*2.2;vec2 g=p*n;g.x+=fj*3.7+.35*sin(T*.7+p.y*2.+fj);g.y+=T*(.75+fj*.35);vec2 id=floor(g),f=fract(g)-.5;
     float a=h(id+fj*17.);if(a>(m<.5?.84:m<1.5?.74:.88)){f-=(vec2(h(id+4.),h(id+8.))-.5)*.55;float w=T*(1.+a*2.)+a*40.,c=cos(w),s=sin(w);f=vec2(c*f.x+s*f.y,c*f.y-s*f.x);f.y/=.35+.65*abs(cos(w*1.7));
       vec2 q=abs(f)-vec2(.075,.042);float d=max(q.x,q.y);if(h(id+21.)>.6)d=length(f)-.055;o=mix(o,vec4((abs(m-1.)>.5?tono(h(id+13.)*.79):h(id+13.)<.45?A:h(id+13.)<.75?vec3(1.):vec3(1.,.72,.2)),1.),smoothstep(n*2.5/R.y,0.,d));}}
   return o;}
 vec4 fiesta(vec4 o,vec2 p,float asp){ // papelitos que caen y globos que suben
   o=papel(o,p,0.);
-  for(int i=0;i<10;i++){float k=float(i),a=h(vec2(k,3.)),b=h(vec2(k,7.)),r=(.075+.06*b)*min(1.,.55+asp*.45),y=-1.45+2.95*fract(T*(.035+.03*a)+k*.137+b);
+  for(int i=0;i<10;i++){float k=float(i);if(R.x<R.y&&mod(k,2.)>.5)continue;float a=h(vec2(k,3.)),b=h(vec2(k,7.)),r=(.075+.06*b)*min(1.,.55+asp*.45),y=-1.45+2.95*fract(T*(.035+.03*a)+k*.137+b);
     float x=((k+.5)/5.-1.)*asp*.98;x+=.05*sin(T*.9+k*2.)+(a-.5)*.12;vec2 q=p-vec2(x,y);if(abs(q.x)>r*1.4||q.y>r*1.4||q.y<-r*5.)continue;
     float st=abs(q.x-.012*sin(q.y*34.+T*2.+k))-.0022;o=mix(o,vec4(I,1.),smoothstep(2./R.y,0.,st)*step(q.y,-r)*smoothstep(-r*4.8,-r*3.6,q.y)*.75);
     vec2 e=q;e.x*=1.12+.22*smoothstep(0.,-r,q.y);float d=length(e)-r;d=min(d,max(abs(q.x)-(-r*.98-q.y)*.7-.004,max(q.y+r*.96,-q.y-r*1.14)));
@@ -197,7 +197,7 @@ vec4 cierre(vec4 o,vec2 p,float asp){ // fiesta corporativa: haces de luz, papel
   o=papel(o,p,1.);
   float n=floor(clamp(asp*5.,4.,9.));
   for(int i=0;i<9;i++){float k=float(i);if(k>=n)break;float a=h(vec2(k,2.)),x=((k+.5)/n*2.-1.)*asp,y=.5-.62*h(vec2(k,5.)),sw=.045*sin(T*(.8+.4*a)+k*2.),r=.05+.018*a;
-    float cerca=smoothstep(Z*.72,Z*1.05,abs(x-C.x));if(cerca<=0.)continue;float cx=x+sw*(1.1-p.y);
+    float cerca=E*smoothstep(Z*.72,Z*1.05,abs(x-C.x));if(cerca<=0.)continue;float cx=x+sw*(1.1-p.y);
     vec2 q=p-vec2(x+sw*(1.1-y),y);float tw=.7+.3*sin(T*(1.2+a)+k*2.4)+K*.4;
     o=mix(o,vec4(I,1.),smoothstep(2.5/R.y,0.,abs(p.x-cx)-.0028)*step(y+r,p.y)*cerca);
     float d=length(q)-r;vec2 c=abs(q-vec2(0,r*1.15))-vec2(r*.42,r*.5);float nk=max(c.x,c.y);
@@ -281,7 +281,7 @@ const st={type:'',guests:45,date:iso(sat),when:'Tarde',ex:[]};
 
 $('word').innerHTML=[...'Andiamo'].map((c,i)=>`<span style="--i:${i}" aria-hidden="true">${c}</span>`).join('');const lets=[...$('word').children];
 $('belt').innerHTML=Array(2).fill(['Cumples','15 años','Bautismos','Fin de año','Casamientos','Egresaditos'].map(t=>`<span>${t}</span>`).join('')).join('');
-const fit=()=>{const w=$('word');lets.forEach(l=>l.style.fontVariationSettings='"wdth" 100');w.style.fontSize='100px';const s=lets.reduce((a,l)=>a+l.offsetWidth,0);w.style.fontSize=Math.min(innerWidth*.92/s*100,innerHeight*.5)+'px'};
+const fit=()=>{const w=$('word');lets.forEach(l=>l.style.fontVariationSettings='"wdth" 100');w.style.fontSize='100px';const s=lets.reduce((a,l)=>a+l.offsetWidth,0);w.style.fontSize=Math.min(innerWidth*(innerWidth<861?.84:.92)/s*100,innerHeight*.5)+'px'};
 
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);let pal=ini[1].map(hex),shp=4,sz=1;
 for(const b of['types','types2']){$(b).innerHTML=Object.entries(types).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');$(b).onclick=e=>{const k=e.target.dataset.k;if(k){st.type=k;st.when={cumple:'Noche',infantil:'Tarde',quince:'Noche',familia:'Mediodía',empresa:'Noche'}[k];if(!toc)st.ex={cumple:['Música y luces','Comida y bebida'],infantil:['Pelotero','Cama elástica'],quince:['Música y luces','Decoración'],familia:['Jardín','Galería'],empresa:['Comida y bebida','Música y luces']}[k];spin+=5;pick(b==='types2')}}}
@@ -347,9 +347,9 @@ function frame(t){const dt=Math.min(.25,(t-last)/1000);if(t-last>34)slow++;else 
  const k4=calm?1:Math.min(1,dt*4),tp=ty[1].map(hex);pal=pal.map((c,i)=>c.map((v,j)=>v+(tp[i][j]-v)*k4));if(shp!==ty[2]){sz-=dt*7;if(sz<=0||calm||shp===4){shp=ty[2];sz=calm?1:0}}else sz=Math.min(1,sz+dt*2.6);const gz=Math.max(.03,1+2.7*(sz-1)**3+1.7*(sz-1)**2);
  const tg=where();cur=cur&&!calm?cur.map((v,i)=>v+(tg[i]-v)*Math.min(1,dt*7)):tg;
  if(U){const s=Math.min(devicePixelRatio||1,1.5)*q,w=Math.max(1,innerWidth*s|0),h=Math.max(1,H*s|0);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);
-  gl.uniform2f(U.R,w,h);gl.uniform2f(U.C,cur[0],cur[1]+drop**3*2.2+(calm?0:shp===1?Math.abs(Math.sin(T*1.6))*.05:shp===2?Math.sin(T*1.3)*.02:0));gl.uniform1f(U.Z,cur[2]*gz*(1+kick*.045));gl.uniform1f(U.T,T%600);gl.uniform1f(U.O,rot%(Math.PI*4));gl.uniform1f(U.K,kick);gl.uniform1f(U.E,1);gl.uniform1f(U.M,shp);gl.uniform1f(U.Y,1-2*($('marca').getBoundingClientRect().bottom-4)/H);
+  gl.uniform2f(U.R,w,h);gl.uniform2f(U.C,cur[0],cur[1]+drop**3*2.2+(calm?0:shp===1?Math.abs(Math.sin(T*1.6))*.05:shp===2?Math.sin(T*1.3)*.02:0));gl.uniform1f(U.Z,cur[2]*gz*(1+kick*.045));gl.uniform1f(U.T,T%600);gl.uniform1f(U.O,rot%(Math.PI*4));gl.uniform1f(U.K,kick);gl.uniform1f(U.E,shp===3?1-cl(scrollY/(H*.5)):1);gl.uniform1f(U.M,shp);gl.uniform1f(U.Y,1-2*($('marca').getBoundingClientRect().bottom-4)/H);
   gl.uniform3fv(U.B,pal[0]);gl.uniform3fv(U.I,pal[1]);gl.uniform3fv(U.A,pal[2]);gl.drawArrays(gl.TRIANGLES,0,3)}
- if(scrollY<H&&!calm)lets.forEach((l,i)=>{const pull=mx<0?Math.sin(T*1.4-i*.9)*.5:cl(1-Math.abs(mx-(i+.5)/7)*3)*1.5-.45;l._w=(l._w??100)+((100+pull*34)-(l._w??100))*Math.min(1,dt*6);l.style.fontVariationSettings=`"wdth" ${l._w.toFixed(1)}`});
+ if(scrollY<H&&!calm)lets.forEach((l,i)=>{const pull=mx<0?Math.sin(T*1.4-i*.9)*.5:cl(1-Math.abs(mx-(i+.5)/7)*3)*1.5-.45;l._w=(l._w??100)+((100+pull*(innerWidth<861?14:34))-(l._w??100))*Math.min(1,dt*6);l.style.fontVariationSettings=`"wdth" ${l._w.toFixed(1)}`});
  if(nr.top<H&&nr.bottom>0){const[a,b]=ty[3],hr=a+np*(b-a),m=Math.round(hr*12)*5;$('clock').textContent=String((m/60|0)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');let k=0;ty[4].forEach((x,i)=>{if(hr>=x[0])k=i});if(k!==mi){mi=k;[...$('mom').children].forEach((l,i)=>l.classList.toggle('on',i===k))}$('bar').style.transform=`scaleX(${np})`;crowd(np,beat)}
  const pr=pc.getBoundingClientRect();if(pr.top<H&&pr.bottom>0)pit(dt);
  $('flota').classList.toggle('on',scrollY>H*.6);
