@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-AR"><head><meta charset="utf-8">
 <title>Andiamo Eventos</title>
-<meta name="description" content="Salón de eventos en Adrogué. Cumpleaños infantiles, 15 años, festejos familiares y eventos de empresa.">
+<meta name="description" content="Salón de eventos en Adrogué. Cumpleaños infantiles, 15 años, festejos familiares, eventos corporativos y fiestas de fin de año.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400..800&display=swap">
@@ -112,7 +112,7 @@ footer{padding-block:24px;font-size:15px;font-weight:550}
 <section class="paper up" id="consulta"><div class="w"><h2><span class="l">Contanos</span><span class="r2">qué festejás</span></h2>
 <div class="plan"><div>
 <div class="f"><b>¿Qué es?</b><div class="types" id="types2" role="group" aria-label="Tipo de evento"></div></div>
-<div class="f"><label for="guests">¿Cuántos son, con los chicos? <span id="gn" class="big"></span></label><input type="range" id="guests" min="10" max="75"></div>
+<div class="f"><label for="guests"><i id="gl2" style="font-style:normal"></i> <span id="gn" class="big"></span></label><input type="range" id="guests" min="10" max="75"></div>
 <div class="f"><label for="date">¿Para cuándo?</label><input type="date" id="date"><small id="dn"></small></div>
 <div class="f"><b>¿En qué momento?</b><div class="types" id="when" role="group" aria-label="Momento del día"></div></div>
 <div class="f" style="margin:0"><b>¿Qué querés usar o consultar?</b><div class="pk ex" id="ex"></div></div></div>
@@ -141,17 +141,22 @@ float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.
 vec3 ry(vec3 v,float a){float c=cos(a),s=sin(a);return vec3(c*v.x+s*v.z,v.y,c*v.z-s*v.x);}
 vec3 rx(vec3 v,float a){float c=cos(a),s=sin(a);return vec3(v.x,c*v.y-s*v.z,s*v.y+c*v.z);}
 float lamp(vec3 d,vec3 l,float s){return smoothstep(s,s+.05,dot(d,normalize(l)));}
+void tile(vec3 n,float N,out vec2 id,out vec2 uv,out vec3 ctr){
+  float la=asin(clamp(n.y,-1.,1.))/PI+.5,r=min(floor(la*N),N-1.),lc=((r+.5)/N-.5)*PI;
+  float m=max(4.,floor(2.*N*cos(lc))),lo=(atan(n.x,n.z)/(2.*PI)+.5)*m,c=mod(floor(lo),m);
+  id=vec2(c,r);uv=vec2(fract(lo),fract(la*N));float a=((c+.5)/m-.5)*2.*PI;ctr=vec3(sin(a)*cos(lc),sin(lc),cos(a)*cos(lc));}
+vec3 env(vec3 d){
+  vec3 c=mix(mix(I,B,.38),B*.98,smoothstep(-.8,.5,d.y+.25*d.x));
+  c=mix(c,vec3(1.),smoothstep(.1,.95,d.y)*.35);
+  c=mix(c,A,lamp(d,vec3(-.9,.15,.35),.86));c+=lamp(d,vec3(.55,.8,.55),.9)*1.6;
+  c+=lamp(d,vec3(-.35,.6,.8),.95)*1.5;c=mix(c,I*.4,lamp(d,vec3(.8,-.3,.3),.8));
+  c+=A*lamp(d,vec3(.1,-.75,.6),.93);c=mix(c,vec3(1.),lamp(d,vec3(1.,.1,-.1),.88)*.8);return c;}
 // repite el espacio en n gajos alrededor del eje vertical
 vec3 gajo(vec3 p,float n,float o){float k=PI*2./n,a=atan(p.x,p.z);a=mod(a+o*k+k*.5,k)-k*.5;return vec3(length(p.xz)*vec2(sin(a),cos(a)),p.y).xzy;}
 float cil(vec3 p,float r,float a,float b,float e){vec2 d=vec2(length(p.xz)-r,abs(p.y-(a+b)*.5)-(b-a)*.5)+e;return min(max(d.x,d.y),0.)+length(max(d,0.))-e;}
 vec2 mn(vec2 a,vec2 b){return a.x<b.x?a:b;}
 float smn(float a,float b,float k){float t=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,t)-k*t*(1.-t);}
 // x: distancia, y: material
-vec2 corona(vec3 p){float r=length(p.xz),w=.66+.17*(p.y+.5),u=fract(atan(p.x,p.z)/(2.*PI)*7.),s=abs(u-.5)*2.,top=mix(-.06,.44,s*s*(1.5-.5*s));
-  vec2 o=vec2(max(max(abs(r-w)-.032,p.y-top),-.5-p.y)*.55,1.);
-  o=mn(o,vec2(length(vec2(r-.67,p.y+.5))-.062,1.));o=mn(o,vec2(length(vec2(r-.725,p.y+.17))-.036,1.));
-  vec3 g=gajo(p,7.,0.);o=mn(o,vec2(length(g-vec3(0,.49,.825))-.082,3.));
-  g=gajo(p,14.,.0);o=mn(o,vec2(max((length((g-vec3(0,-.335,.71))/vec3(1.,1.15,.7))-.085)*.7,.68-r),2.));return o;}
 vec2 torta(vec3 p){vec2 o=vec2(cil(p,.98,-.72,-.66,.025),4.);
   o=mn(o,vec2(cil(p,.76,-.66,-.14,.06),5.));o=mn(o,vec2(cil(p,.49,-.16,.28,.06),6.));
   vec3 g=gajo(p,12.,0.);o=mn(o,vec2(length(g-vec3(0,-.09,.63))-.068,7.));
@@ -160,23 +165,77 @@ vec2 torta(vec3 p){vec2 o=vec2(cil(p,.98,-.72,-.66,.025),4.);
 vec2 foco(vec3 p){float r=length(p.xz),b=length(p-vec3(0,-.28,0))-.56;b=smn(b,cil(p,.2,.1,.46,.03),.34);
   vec2 o=vec2(b,10.);float t=cil(p,.225,.4,.74,.04)+.014*sin(p.y*62.+atan(p.x,p.z));o=mn(o,vec2(t*.6,11.));
   o=mn(o,vec2(cil(p,.12,.72,.84,.03),12.));return o;}
-vec2 map(vec3 p){return M<.5?corona(p*.88+vec3(0,.02,0))/vec2(.88,1.):M<2.5?torta(p*.95)/vec2(.95,1.):foco(p);}
+vec2 map(vec3 p){return M<2.5?torta(p*.95)/vec2(.95,1.):foco(p);}
+// fondos
+vec3 tono(float k){return k<.2?vec3(1.):k<.4?A:k<.6?vec3(.16,.66,.86):k<.8?vec3(1.,.45,.66):I;}
+vec4 papel(vec4 o,vec2 p,float m){
+  for(int j=0;j<2;j++){float fj=float(j),n=4.6+fj*2.2;vec2 g=p*n;g.x+=fj*3.7+.35*sin(T*.7+p.y*2.+fj);g.y+=T*(.75+fj*.35);vec2 id=floor(g),f=fract(g)-.5;
+    float a=h(id+fj*17.);if(a>.4){f-=(vec2(h(id+4.),h(id+8.))-.5)*.55;float w=T*(1.+a*2.)+a*40.,c=cos(w),s=sin(w);f=vec2(c*f.x+s*f.y,c*f.y-s*f.x);f.y/=.35+.65*abs(cos(w*1.7));
+      vec2 q=abs(f)-vec2(.075,.042);float d=max(q.x,q.y);if(h(id+21.)>.6)d=length(f)-.055;o=mix(o,vec4((m<.5?tono(h(id+13.)*.79):h(id+13.)<.45?A:h(id+13.)<.75?vec3(1.):vec3(1.,.72,.2)),1.),smoothstep(n*2.5/R.y,0.,d));}}
+  return o;}
+vec4 fiesta(vec4 o,vec2 p,float asp){ // papelitos que caen y globos que suben
+  o=papel(o,p,0.);
+  for(int i=0;i<10;i++){float k=float(i),a=h(vec2(k,3.)),b=h(vec2(k,7.)),r=(.075+.06*b)*min(1.,.55+asp*.45),y=-1.45+2.95*fract(T*(.035+.03*a)+k*.137+b);
+    float x=((k+.5)/5.-1.)*asp*.98;x+=.05*sin(T*.9+k*2.)+(a-.5)*.12;vec2 q=p-vec2(x,y);if(abs(q.x)>r*1.4||q.y>r*1.4||q.y<-r*5.)continue;
+    float st=abs(q.x-.012*sin(q.y*34.+T*2.+k))-.0022;o=mix(o,vec4(I,1.),smoothstep(2./R.y,0.,st)*step(q.y,-r)*smoothstep(-r*4.8,-r*3.6,q.y)*.75);
+    vec2 e=q;e.x*=1.12+.22*smoothstep(0.,-r,q.y);float d=length(e)-r;d=min(d,max(abs(q.x)-(-r*.98-q.y)*.7-.004,max(q.y+r*.96,-q.y-r*1.14)));
+    vec3 c=tono(fract(k*.2+.21)*.79);float l=clamp(dot(normalize(vec3(e/r,sqrt(max(.02,1.-dot(e,e)/r/r)))),normalize(vec3(-.5,.7,.6))),0.,1.);c*=.76+.3*l;c+=pow(l,40.)*.55;
+    o=mix(o,vec4(min(c,1.),1.),smoothstep(2.5/R.y,0.,d));}
+  return o;}
+vec4 guirnalda(vec4 o,vec2 p,float asp){ // luces calidas desenfocadas y dos hileras de lamparitas
+  for(int j=0;j<2;j++){float fj=float(j),n=1.7+fj*1.1;vec2 g=p*n+vec2(fj*5.3+T*.03,-T*(.05+fj*.03)),id=floor(g),f=fract(g)-.5;f-=(vec2(h(id+2.),h(id+6.))-.5)*.4;
+    float a=h(id+fj*9.),r=.12+.17*h(id+11.),d=length(f);if(a>.35)o=mix(o,vec4(mix(A,vec3(1.,.93,.6),h(id+5.)),1.),(smoothstep(r,r-.05,d)*.2+smoothstep(.035,0.,abs(d-r+.03))*.16)*(.55+.45*sin(T*(.6+a)+a*30.)));}
+  float ch=step(asp,.75);
+  for(int j=0;j<2;j++){float fj=float(j),L=mix(1.15,.8,ch)+fj*.32,am=mix(.5,.5,ch)-fj*.2,y0=mix(.65,.47,ch)+fj*.05,ox=fj*.47+.012*sin(T*.8+fj*2.);
+    float xx=p.x+ox,f=fract(xx/L)-.5,y=y0+am*f*f*L*L;o=mix(o,vec4(I,1.),smoothstep(3.5/R.y,0.,abs(p.y-y)/sqrt(1.+4.*am*am*f*f*L*L)-.0025));
+    float sp=L/8.,k=floor(xx/sp),xc=(k+.5)*sp,fc=fract(xc/L)-.5;vec2 q=vec2(xx-xc,p.y-(y0+am*fc*fc*L*L));
+    float tw=.72+.28*sin(T*2.2+h(vec2(k,fj))*40.)+K*.3,d=length((q+vec2(0,.05))*vec2(1.18,1.));vec3 lz=mix(vec3(1.,.86,.36),vec3(1.,.97,.8),step(.5,h(vec2(k,fj+4.))));
+    o=mix(o,vec4(lz,1.),.62*tw*exp(-34.*max(0.,d-.02)));o=mix(o,vec4(I,1.),smoothstep(2./R.y,0.,max(abs(q.x)-.009,abs(q.y+.013)-.013)));
+    o=mix(o,vec4(mix(lz,vec3(1.),smoothstep(.025,0.,d)*.8)*(.86+.14*tw),1.),smoothstep(2.5/R.y,0.,d-.024));}
+  return o;}
+vec4 cierre(vec4 o,vec2 p,float asp){ // fiesta corporativa: haces de luz, papelitos dorados y lamparas colgando
+  for(int i=0;i<5;i++){float k=float(i),x=(k/2.-1.)*asp*.9;vec2 d=p-vec2(x,1.25);float an=atan(d.x,-d.y)-.55*sin(T*(.45+.07*k)+k*1.9),l=length(d);
+    float w=.11+.02*k;o=mix(o,vec4(mix(A,vec3(1.),mod(k,2.)*.7),1.),smoothstep(w,w*.35,abs(an))*(.3+.25*K)*smoothstep(3.1,.2,l));}
+  o=papel(o,p,1.);
+  float n=floor(clamp(asp*5.,4.,9.));
+  for(int i=0;i<9;i++){float k=float(i);if(k>=n)break;float a=h(vec2(k,2.)),x=((k+.5)/n*2.-1.)*asp,y=.5-.62*h(vec2(k,5.)),sw=.045*sin(T*(.8+.4*a)+k*2.),r=.05+.018*a;
+    float cerca=smoothstep(Z*.72,Z*1.05,abs(x-C.x));if(cerca<=0.)continue;float cx=x+sw*(1.1-p.y);
+    vec2 q=p-vec2(x+sw*(1.1-y),y);float tw=.7+.3*sin(T*(1.2+a)+k*2.4)+K*.4;
+    o=mix(o,vec4(I,1.),smoothstep(2.5/R.y,0.,abs(p.x-cx)-.0028)*step(y+r,p.y)*cerca);
+    float d=length(q)-r;vec2 c=abs(q-vec2(0,r*1.15))-vec2(r*.42,r*.5);float nk=max(c.x,c.y);
+    o=mix(o,vec4(mix(A,vec3(1.),.3),1.),.6*tw*exp(-13.*max(0.,d))*cerca);
+    float cu=min(d,max(abs(q.x)-r*(.95-.5*clamp(q.y/r,0.,1.)),abs(q.y-r*.4)-r*.55));
+    o=mix(o,vec4(mix(A,vec3(1.,.99,.9),smoothstep(r,0.,length(q))*tw),1.),smoothstep(2.5/R.y,0.,cu)*cerca);
+    vec2 z=q-vec2(0,-r*.05);float zz=abs(z.y-r*.22*(abs(fract(z.x/r*1.6)-.5)*4.-1.))*.6;o=mix(o,vec4(mix(I,B,.2),1.),smoothstep(.006,.002,zz)*step(abs(z.x),r*.45)*.75*cerca);
+    o=mix(o,vec4(I,1.),smoothstep(2./R.y,0.,nk+r*.12)*step(r*.75,q.y)*cerca);}
+  return o;}
 vec3 obj(vec3 p,float t){return ry(rx(p,t),O);}
 void main(){
   vec2 p=(gl_FragCoord.xy*2.-R)/R.y,v=p-C,q=v/Z;float e=2.2/R.y/Z,r=length(q);vec4 o=vec4(0.);
-  if(M<.5){ // brillitos de fondo para la corona
-    vec3 d=ry(rx(normalize(vec3(v,-.95-.4*Z)),.18),O*.35);vec2 a=vec2(atan(d.x,d.z)/PI*24.,asin(clamp(d.y,-1.,1.))/PI*26.),id=floor(a),uv=fract(a)-.5;
-    float H=h(id+3.),w=abs(uv.x)+abs(uv.y),s=smoothstep(.34,.3,w)*step(.86,H)*(.35+.65*abs(sin(T*1.3+H*40.)))*smoothstep(1.02,1.3,r);
-    o=vec4(mix(vec3(1.),A,step(.93,H)),1.)*s*(.5+.4*K)*E;}
-  if(M>2.5){float g=exp(-2.6*max(0.,length(q-vec2(0,-.28))-.5));o=vec4(mix(A,vec3(1.),.35),1.)*g*(.55+.4*K);
+  float asp=R.x/R.y;
+  if(M<.5){ // bola de boliche
+    vec3 d=ry(rx(normalize(vec3(v,-.95-.4*Z)),.18),O*.5);vec2 id,uv;vec3 c0;tile(d,15.,id,uv,c0);
+    float H=h(id+3.),w=max(abs(uv.x-.5)*1.25,abs(uv.y-.5));
+    float s=smoothstep(.36,.2,w)*step(.42,H)*(.35+.65*h(id+9.))*(.75+.25*sin(T*2.+H*40.));
+    s*=(.5+.5*K)*E*smoothstep(3.6,.3,length(v));o=vec4(mix(vec3(1.),A,step(.72,H)),1.)*s;
+    float rod=smoothstep(.007+2./R.y,.007,abs(v.x))*step(Z,v.y);o=mix(o,vec4(I,1.),rod);
+    float cap=smoothstep(2./R.y,0.,max(abs(v.x)-Z*.09,abs(v.y-Z*1.02)-Z*.05));o=mix(o,vec4(I,1.),cap);
+    if(r<1.+e){vec3 n=vec3(q,sqrt(max(0.,1.-r*r))),l=ry(rx(n,.18),O),ct;tile(l,30.,id,uv,ct);float j=h(id);
+      ct=normalize(ct+(vec3(j,h(id+5.),h(id+11.))-.5)*.16);vec3 m=normalize(mix(rx(ry(ct,-O),-.18),n,.12)),rf=2.*m.z*m-vec3(0,0,1),c=env(rf);
+      c*=.8+.45*j;c+=pow(max(0.,sin(j*60.+T*1.7+O*9.)),26.)*(.9+K);
+      float ed=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));c=mix(I*.6,c,smoothstep(.03,.1,ed));
+      c*=mix(.55,1.,smoothstep(0.,.5,n.z));c*=mix(.82,1.08,smoothstep(-1.,.7,n.y));c*=1.+K*.35;o=mix(o,vec4(min(c,1.),1.),smoothstep(1.+e,1.-e,r));}}
+  else if(M<1.5)o=fiesta(o,p,asp);
+  else if(M<2.5)o=guirnalda(o,p,asp);
+  if(M>2.5){o=cierre(o,p,asp);float g=exp(-2.6*max(0.,length(q-vec2(0,-.28))-.5));o=mix(o,vec4(mix(A,vec3(1.),.35),1.),g*(.55+.3*K));
     float rod=smoothstep(.007+2./R.y,.007,abs(v.x))*step(Z*.8,v.y);o=mix(o,vec4(I,1.),rod);}
   if(M>.5&&M<1.5){ // pelota inflable
     if(r<1.+e){vec3 n=vec3(q,sqrt(max(0.,1.-r*r))),g=rx(ry(rx(n,.18),O),.55);float sg=mod(floor((atan(g.x,g.z)/(2.*PI)+.5)*6.),3.);
     vec3 c=sg<.5?vec3(1.):sg<1.5?A:mix(I,A,.12);if(abs(g.y)>.93)c=vec3(1.);
     vec3 L=normalize(vec3(-.5,.75,.6));c*=.7+.38*max(0.,dot(n,L));c+=pow(max(0.,dot(n,normalize(L+vec3(0.,0.,1.)))),70.)*.75;
     o=mix(o,vec4(min(c,1.),1.),smoothstep(1.+e,1.-e,r));}
-  }else if(r<1.32){
-    float tl=M<.5?-.3:M<2.5?-.34:-.04,z=1.4,md=9.,bz=0.;
+  }else if(M>1.5&&r<1.32){
+    float tl=M<2.5?-.34:-.04,z=1.4,md=9.,bz=0.;
     for(int i=0;i<72;i++){float d=map(obj(vec3(q,z),tl)).x;if(d<md){md=d;bz=z;}if(d<.0015||z<-1.4)break;z-=d*.9;}
     float cv=1.-smoothstep(.002,.002+e,md);
     if(cv>0.){vec3 P=vec3(q,bz),x=obj(P,tl);float m=map(x).y;vec2 k=vec2(1.,-1.)*.0025;
@@ -203,34 +262,34 @@ void main(){
 </script>
 <script>{
 const $=i=>document.getElementById(i),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-// Cada tipo: nombre, paleta [fondo, tinta, acento, papel], objeto (0 corona, 1 pelota, 2 torta, 3 lamparita), horario [desde, hasta], momentos
+// Cada tipo: nombre, paleta [fondo, tinta, acento, papel], objeto (0 bola de boliche, 1 pelota, 2 torta, 3 lamparita), horario [desde, hasta], momentos
 const types={
 infantil:['Cumple infantil',['#ffb81f','#3b0f33','#ff5a3c','#fff6e2'],1,[16,19],[[16,'Llegan todos juntos','El regalo queda en la mesa, el abrigo en cualquier lado y ya hay tres en el pelotero.'],[16.7,'Jardín a full','Cama elástica por turnos. Los turnos duran lo que duran.'],[17.6,'A merendar','Dos minutos sentados. Tres, si hay papitas.'],[18.2,'¡La torta!','Se apagan las luces, se canta fuerte y alguien sopla la vela antes que el cumpleañero.'],[18.75,'Cinco minutitos más','Los abrigos ya están puestos. Ellos, otra vez en el pelotero.']]],
 quince:['15 años',['#f58fbb','#3d0628','#fff27a','#fff0f6'],0,[21,28],[[21,'Entran los amigos','Fotos en el sillón rosa antes de decir hola.'],[22.5,'Llega ella','Todos los celulares arriba. Tu tía ya está llorando.'],[23.8,'Vals y brindis','Un ratito de emoción, con familia y amigos bien cerca.'],[24.8,'Se arma la pista','Entre 75 se conocen todos, así que bailan todos.'],[27.2,'El último tema','El que siempre termina siendo el anteúltimo.']]],
 familia:['Festejo familiar',['#ff8163','#360f0a','#ffe6c4','#fff3ec'],2,[12,18],[[12,'Van cayendo','Algo fresco en la galería y los saludos de siempre.'],[13.2,'A la mesa','Todos juntos, que para eso vinieron.'],[14.8,'Sobremesa larga','Los grandes a la sombra, los chicos en el jardín.'],[16.2,'Torta y foto','La de todos, que lleva diez intentos.'],[17.4,'¿Quién maneja?','Nadie se quiere ir, pero alguien tiene que juntar a los chicos.']]],
-empresa:['Empresa',['#69cb9a','#062a1e','#ffe07a','#effaf2'],3,[9,17],[[9,'Café y acreditación','Llega el equipo y se acomoda sin apuro.'],[10.2,'Manos a la obra','Charla, capacitación o reunión, lejos de la oficina.'],[13,'Corte para almorzar','En la galería, que la cabeza también necesita aire.'],[14.6,'Segunda vuelta','Trabajo en grupos, adentro o en el jardín.'],[16.3,'Cierre distendido','Un brindis, y el lunes nos vemos con otra cara.']]]};
+empresa:['Corporativo',['#69cb9a','#062a1e','#ffe07a','#effaf2'],3,[20,28],[[20,'Llega el equipo','Sin compu y sin credencial. Algunos se conocen en persona por primera vez.'],[21.4,'Dos palabras','Un gracias por el año, cortito, y arriba las copas.'],[22.6,'A comer y a chusmear','Sistemas con Ventas, Legales con Depósito. Hoy no hay sectores.'],[24.2,'Se arma la pista','Y el más callado de la oficina resulta que baila bárbaro.'],[27,'Lo que pasó, pasó','El lunes nadie vio nada. Hasta que aparezcan las fotos.']]]};
 const whens=['Mediodía','Tarde','Noche'],extras=['Pelotero','Cama elástica','Jardín','Galería','Comida y bebida','Animación','Música y luces','Decoración'];
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,now=new Date(),sat=new Date(now.getFullYear(),now.getMonth(),now.getDate()+60);sat.setDate(sat.getDate()+(6-sat.getDay()));
 const st={type:'infantil',guests:45,date:iso(sat),when:'Tarde',ex:['Pelotero','Cama elástica']};
 
 $('word').innerHTML=[...'Andiamo'].map((c,i)=>`<span style="--i:${i}" aria-hidden="true">${c}</span>`).join('');const lets=[...$('word').children];
-$('belt').innerHTML=Array(2).fill(['Cumples','15 años','Bautismos','Empresas','Casamientos','Egresaditos'].map(t=>`<span>${t}</span>`).join('')).join('');
+$('belt').innerHTML=Array(2).fill(['Cumples','15 años','Bautismos','Fin de año','Casamientos','Egresaditos'].map(t=>`<span>${t}</span>`).join('')).join('');
 const fit=()=>{const w=$('word');lets.forEach(l=>l.style.fontVariationSettings='"wdth" 100');w.style.fontSize='100px';const s=lets.reduce((a,l)=>a+l.offsetWidth,0);w.style.fontSize=Math.min(innerWidth*.92/s*100,innerHeight*.5)+'px'};
 
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);let pal=types.infantil[1].map(hex),shp=1,sz=1;
-for(const b of['types','types2']){$(b).innerHTML=Object.entries(types).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');$(b).onclick=e=>{const k=e.target.dataset.k;if(k){st.type=k;st.when={infantil:'Tarde',quince:'Noche',familia:'Mediodía',empresa:'Mediodía'}[k];spin+=5;ui()}}}
+for(const b of['types','types2']){$(b).innerHTML=Object.entries(types).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');$(b).onclick=e=>{const k=e.target.dataset.k;if(k){st.type=k;st.when={infantil:'Tarde',quince:'Noche',familia:'Mediodía',empresa:'Noche'}[k];if(!toc)st.ex={infantil:['Pelotero','Cama elástica'],quince:['Música y luces','Decoración'],familia:['Jardín','Galería'],empresa:['Comida y bebida','Música y luces']}[k];spin+=5;ui()}}}
 $('when').innerHTML=whens.map(w=>`<button data-k="${w}">${w}</button>`).join('');$('when').onclick=e=>{if(e.target.dataset.k){st.when=e.target.dataset.k;ui()}};
 $('ex').innerHTML=extras.map((x,i)=>`<label for="x-${i}"><input type="checkbox" id="x-${i}"><h3 style="font-size:18px">${x}</h3></label>`).join('');
-$('guests').oninput=e=>{st.guests=+e.target.value;ui()};$('date').onchange=e=>{st.date=e.target.value;ui()};$('ex').onchange=()=>{st.ex=extras.filter((x,i)=>$('x-'+i).checked);ui()};
-let mt='',mi=-1;
+$('guests').oninput=e=>{st.guests=+e.target.value;ui()};$('date').onchange=e=>{st.date=e.target.value;ui()};$('ex').onchange=()=>{toc=true;st.ex=extras.filter((x,i)=>$('x-'+i).checked);ui()};
+let mt='',mi=-1,toc=false;
 function ui(){const t=types[st.type],g=st.guests;['--bg','--ink','--acc','--paper'].forEach((k,i)=>root.style.setProperty(k,t[1][i]));
  for(const b of['types','types2'])for(const x of $(b).children)x.setAttribute('aria-pressed',x.dataset.k===st.type);for(const x of $('when').children)x.setAttribute('aria-pressed',x.dataset.k===st.when);
  if(mt!==st.type){mt=st.type;mi=-1;$('mom').innerHTML=t[4].map(m=>`<li><h3>${m[1]}</h3><p>${m[2]}</p></li>`).join('')}
- $('guests').value=g;$('guests').style.setProperty('--v',(g-10)/.65+'%');$('gn').textContent=g;$('date').value=st.date;$('date').min=iso(now);extras.forEach((x,i)=>$('x-'+i).checked=st.ex.includes(x));
+ $('guests').value=g;$('guests').style.setProperty('--v',(g-10)/.65+'%');$('gn').textContent=g;const ch=st.type==='infantil'||st.type==='familia';$('gl2').textContent=ch?'¿Cuántos son, con los chicos?':'¿Cuántos son?';$('date').value=st.date;$('date').min=iso(now);extras.forEach((x,i)=>$('x-'+i).checked=st.ex.includes(x));
  const D=st.date?new Date(st.date+'T12:00'):null,ds=D?D.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
  $('dn').textContent=ds?ds[0].toUpperCase()+ds.slice(1)+'.':'Si todavía no sabés, dejala vacía y lo charlamos.';
  $('sum').textContent=`${t[0]} para ${g}`;$('sum2').textContent=`${ds?ds.replace(/ de \d{4}$/,''):'Fecha a definir'}, ${st.when.toLowerCase()}`;
- $('wa').href='https://wa.me/5491123903225?text='+encodeURIComponent(`¡Hola, Andiamo! Quiero consultar por una fecha.\nEvento: ${t[0]}\nFecha: ${ds||'a definir'}\nMomento: ${st.when}\nPersonas: ${g}, con los chicos incluidos${st.ex.length?'\nMe interesa: '+st.ex.join(', '):''}\n¿Está disponible? ¿Cuánto sale?`);pile()}
+ $('wa').href='https://wa.me/5491123903225?text='+encodeURIComponent(`¡Hola, Andiamo! Quiero consultar por una fecha.\nEvento: ${t[0]}\nFecha: ${ds||'a definir'}\nMomento: ${st.when}\nPersonas: ${g}${ch?', con los chicos incluidos':''}${st.ex.length?'\nMe interesa: '+st.ex.join(', '):''}\n¿Está disponible? ¿Cuánto sale?`);pile()}
 
 // Pelotero: una pelota por invitado. Coordenadas en un tablero de 640 x 520.
 const pc=$('pit'),pg=pc.getContext('2d'),B=[],BR=29,BW=640,BH=520;let hand=null;
@@ -264,7 +323,7 @@ function crowd(np,beat){const r=Math.min(devicePixelRatio||1,1.5),w=cc.clientWid
    const ph=beat*Math.PI+a*(1.4-en),jump=calm?0:Math.abs(Math.sin(ph))*s*.75*en+Math.sin(T*1.3+a*9)*s*.04,x=(i-.5+(R%2)*.5+(b-.5)*.35)*s*1.75+(calm?0:Math.sin(T*(1+en)+a*7)*s*.12),y=h-s*(1.75+(2-R)*1.15)+a*s*.4-jump,H=s*.42;
    cx.beginPath();cx.ellipse(x,y,H*.86,H,0,0,7);cx.fill();
    if(b>.62){cx.beginPath();cx.ellipse(x,y+H*.35,H*1.12,H*1.25,0,Math.PI*.9,Math.PI*2.1);cx.fill()}
-   if(en>.55&&c<(st.type==="infantil"?.75:st.type==="empresa"?0:.2)){cx.beginPath();cx.moveTo(x-H*.6,y-H*.7);cx.lineTo(x+H*.1,y-H*2.3);cx.lineTo(x+H*.65,y-H*.7);cx.fill()}
+   if(en>.55&&c<(st.type==="infantil"?.75:.2)){cx.beginPath();cx.moveTo(x-H*.6,y-H*.7);cx.lineTo(x+H*.1,y-H*2.3);cx.lineTo(x+H*.65,y-H*.7);cx.fill()}
    cx.beginPath();cx.moveTo(x-s*.72,h+9);cx.lineTo(x-s*.68,y+s*1.05);cx.quadraticCurveTo(x-s*.6,y+s*.62,x,y+s*.55);cx.quadraticCurveTo(x+s*.6,y+s*.62,x+s*.68,y+s*1.05);cx.lineTo(x+s*.72,h+9);cx.fill();cx.fillRect(x-H*.35,y,H*.7,s*.7);
    const up=cl(en*1.7-b*.8);cx.lineWidth=s*.27;for(const d of[-1,1]){const k=d<0?up:up*(a>.45?1:.15);if(k<.08)continue;const sw=calm?0:Math.sin(ph*1+d)*.16;cx.beginPath();cx.moveTo(x+d*s*.52,y+s*.85);cx.lineTo(x+d*s*(.86+.1*b),y+s*(.75-.75*k));cx.lineTo(x+d*s*(.72+sw-.2*b),y+s*(.75-1.85*k));cx.stroke()}
    if(en<.3&&a>.6){const gx=x+s*.72,gy=y+s*.2;cx.lineWidth=s*.24;cx.beginPath();cx.moveTo(x+s*.5,y+s*1.1);cx.lineTo(gx,gy+s*.35);cx.stroke();cx.beginPath();cx.moveTo(gx-s*.17,gy-s*.25);cx.lineTo(gx+s*.17,gy-s*.25);cx.lineTo(gx+s*.1,gy+s*.3);cx.lineTo(gx-s*.1,gy+s*.3);cx.fill()}}}}
@@ -277,7 +336,7 @@ function frame(t){const dt=Math.min(.25,(t-last)/1000);if(t-last>34)slow++;else 
  const k4=calm?1:Math.min(1,dt*4),tp=ty[1].map(hex);pal=pal.map((c,i)=>c.map((v,j)=>v+(tp[i][j]-v)*k4));if(shp!==ty[2]){sz-=dt*7;if(sz<=0||calm){shp=ty[2];sz=calm?1:0}}else sz=Math.min(1,sz+dt*2.6);const gz=Math.max(.03,1+2.7*(sz-1)**3+1.7*(sz-1)**2);
  const tg=where();cur=cur&&!calm?cur.map((v,i)=>v+(tg[i]-v)*Math.min(1,dt*7)):tg;
  if(U){const s=Math.min(devicePixelRatio||1,1.5)*q,w=Math.max(1,innerWidth*s|0),h=Math.max(1,H*s|0);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);
-  gl.uniform2f(U.R,w,h);gl.uniform2f(U.C,cur[0],cur[1]+drop**3*2.2+(calm?0:shp===1?Math.abs(Math.sin(T*1.6))*.05:shp===3?0:Math.sin(T*1.3)*.02));gl.uniform1f(U.Z,cur[2]*gz*(1+kick*.045));gl.uniform1f(U.T,T%600);gl.uniform1f(U.O,rot%(Math.PI*4));gl.uniform1f(U.K,kick);gl.uniform1f(U.E,1);gl.uniform1f(U.M,shp);
+  gl.uniform2f(U.R,w,h);gl.uniform2f(U.C,cur[0],cur[1]+drop**3*2.2+(calm?0:shp===1?Math.abs(Math.sin(T*1.6))*.05:shp===2?Math.sin(T*1.3)*.02:0));gl.uniform1f(U.Z,cur[2]*gz*(1+kick*.045));gl.uniform1f(U.T,T%600);gl.uniform1f(U.O,rot%(Math.PI*4));gl.uniform1f(U.K,kick);gl.uniform1f(U.E,1);gl.uniform1f(U.M,shp);
   gl.uniform3fv(U.B,pal[0]);gl.uniform3fv(U.I,pal[1]);gl.uniform3fv(U.A,pal[2]);gl.drawArrays(gl.TRIANGLES,0,3)}
  if(scrollY<H&&!calm)lets.forEach((l,i)=>{const pull=mx<0?Math.sin(T*1.4-i*.9)*.5:cl(1-Math.abs(mx-(i+.5)/7)*3)*1.5-.45;l._w=(l._w??100)+((100+pull*34)-(l._w??100))*Math.min(1,dt*6);l.style.fontVariationSettings=`"wdth" ${l._w.toFixed(1)}`});
  if(nr.top<H&&nr.bottom>0){const[a,b]=ty[3],hr=a+np*(b-a),m=Math.round(hr*12)*5;$('clock').textContent=String((m/60|0)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');let k=0;ty[4].forEach((x,i)=>{if(hr>=x[0])k=i});if(k!==mi){mi=k;[...$('mom').children].forEach((l,i)=>l.classList.toggle('on',i===k))}$('bar').style.transform=`scaleX(${np})`;crowd(np,beat)}
