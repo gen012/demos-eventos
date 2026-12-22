@@ -98,9 +98,9 @@ nav{justify-content:center}nav a:first-child{margin:0}
 .esp figure:nth-child(3n+2){background:var(--ink);color:var(--paper)}.esp figure:nth-child(3n){background:var(--acc)}
 .esp img{display:block;width:100%;height:clamp(260px,32vw,460px);object-fit:cover}
 .esp figcaption{padding:22px 28px 28px}.esp h3{font-size:clamp(26px,3vw,40px);line-height:1;margin-bottom:8px}.esp p{font-weight:550;max-width:32em}
-#pit{display:block;width:100%;aspect-ratio:64/52;border-radius:28px;background:color-mix(in srgb,var(--ink) 10%,transparent);touch-action:pan-y;cursor:grab}
 .plan .types{margin-top:4px}.tot h3{font-size:clamp(24px,2.6vw,36px)}
 @media(max-width:860px){nav a:first-child{font-size:17px}#word{--wb:212px;letter-spacing:.012em}.foot .btn{display:none}#que{text-align:center}.ini .foot{align-items:stretch}.esp figure,.esp figure:nth-child(n){grid-column:1/-1}}
+@media(max-width:600px){#types,#types2{display:grid;grid-template-columns:1fr 1fr}#types button,#types2 button{padding:0 8px}#types button:last-child,#types2 button:last-child{grid-column:1/-1}}
 </style></head><body class="ini">
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="flota"><a href="#top">Inicio</a><a href="#consulta">Consultar fecha</a></div>
@@ -119,10 +119,8 @@ nav{justify-content:center}nav a:first-child{margin:0}
 <div class="f"><b>¿Qué es?</b><div class="types" id="types2" role="group" aria-label="Tipo de evento"></div></div>
 <div class="f"><label for="guests"><i id="gl2" style="font-style:normal"></i> <span id="gn" class="big"></span></label><input type="range" id="guests" min="10" max="75"></div>
 <div class="f"><label for="date">¿Para cuándo?</label><input type="date" id="date"><small id="dn"></small></div>
-<div class="f"><b>¿En qué momento?</b><div class="types" id="when" role="group" aria-label="Momento del día"></div></div>
-<div class="f" style="margin:0"><b>¿Qué querés usar o consultar?</b><div class="pk ex" id="ex"></div></div></div>
-<div class="stick pop"><canvas id="pit" role="img" aria-label="Pelotero con una pelota por cada invitado"></canvas><p class="note" style="margin-bottom:0">Cada pelota es un invitado. Dale, metele la mano.</p>
-<div class="tot"><div><h3 id="sum"></h3><p id="sum2"></p></div><a class="btn" id="wa" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+<div class="f" style="margin:0"><b>¿En qué momento?</b><div class="types" id="when" role="group" aria-label="Momento del día"></div></div></div>
+<div class="stick pop"><div class="tot"><div><h3 id="sum"></h3><p id="sum2"></p></div><a class="btn" id="wa" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
 <p class="note">Se abre WhatsApp con el mensaje ya escrito. Lo revisás, lo mandás y te confirmamos fecha y precio.</p></div></div></div></section>
 
 <section class="paper up" id="lugar"><div class="w"><h2><span class="l">Una casa</span><span class="r2">para festejar</span></h2>
@@ -269,47 +267,36 @@ const $=i=>document.getElementById(i),root=document.documentElement,calm=matchMe
 // Cada tipo: nombre, paleta [fondo, tinta, acento, papel], objeto (0 bola de boliche, 1 pelota, 2 torta, 3 lamparita), horario [desde, hasta], momentos
 const types={
 cumple:['Cumpleaños',['#ff4f22','#2d0610','#ffd0e4','#fff1ea'],0,[21,28],[[21,'Van cayendo','Algo fresco en la mano, y el que dijo «salgo en cinco» recién se está bañando.'],[22.6,'A comer','Sale la comida, sale el brindis y alguien pide que hables.'],[24.1,'Todos a la pista','Se apaga la luz, entra el bombo y no queda nadie sentado.'],[26,'La torta','Con el tema a todo lo que da y el que sopla ya sin voz.'],[27.4,'Una más y no jodemos más','Mentira. Siempre hay una más.']]],
-infantil:['Cumple infantil',['#ffb81f','#3b0f33','#ff5a3c','#fff6e2'],1,[16,19],[[16,'Llegan todos juntos','El regalo queda en la mesa, el abrigo en cualquier lado y ya hay tres en el pelotero.'],[16.7,'Jardín a full','Cama elástica por turnos. Los turnos duran lo que duran.'],[17.6,'A merendar','Dos minutos sentados. Tres, si hay papitas.'],[18.2,'¡La torta!','Se apagan las luces, se canta fuerte y alguien sopla la vela antes que el cumpleañero.'],[18.75,'Cinco minutitos más','Los abrigos ya están puestos. Ellos, otra vez en el pelotero.']]],
 quince:['15 años',['#ff5fa2','#33041d','#ffe23f','#fff0f6'],0,[21,28],[[21,'Entran los amigos','Fotos en el sillón rosa antes de decir hola.'],[22.5,'Llega ella','Todos los celulares arriba. Tu tía ya está llorando.'],[23.8,'Vals y brindis','Un ratito de emoción, con familia y amigos bien cerca.'],[24.8,'Se arma la pista','Entre 75 se conocen todos, así que bailan todos.'],[27.2,'El último tema','El que siempre termina siendo el anteúltimo.']]],
+infantil:['Cumple infantil',['#ffb81f','#3b0f33','#ff5a3c','#fff6e2'],1,[16,19],[[16,'Llegan todos juntos','El regalo queda en la mesa, el abrigo en cualquier lado y ya hay tres en el pelotero.'],[16.7,'Jardín a full','Cama elástica por turnos. Los turnos duran lo que duran.'],[17.6,'A merendar','Dos minutos sentados. Tres, si hay papitas.'],[18.2,'¡La torta!','Se apagan las luces, se canta fuerte y alguien sopla la vela antes que el cumpleañero.'],[18.75,'Cinco minutitos más','Los abrigos ya están puestos. Ellos, otra vez en el pelotero.']]],
 familia:['Festejo familiar',['#ff8163','#360f0a','#ffe6c4','#fff3ec'],2,[12,18],[[12,'Van cayendo','Algo fresco en la galería y los saludos de siempre.'],[13.2,'A la mesa','Todos juntos, que para eso vinieron.'],[14.8,'Sobremesa larga','Los grandes a la sombra, los chicos en el jardín.'],[16.2,'Torta y foto','La de todos, que lleva diez intentos.'],[17.4,'¿Quién maneja?','Nadie se quiere ir, pero alguien tiene que juntar a los chicos.']]],
 empresa:['Corporativo',['#69cb9a','#062a1e','#ffe07a','#effaf2'],3,[20,28],[[20,'Llega el equipo','Sin compu y sin credencial. Algunos se conocen en persona por primera vez.'],[21.4,'Dos palabras','Un gracias por el año, cortito, y arriba las copas.'],[22.6,'A comer y a chusmear','Sistemas con Ventas, Legales con Depósito. Hoy no hay sectores.'],[24.2,'Se arma la pista','Y el más callado de la oficina resulta que baila bárbaro.'],[27,'Lo que pasó, pasó','El lunes nadie vio nada. Hasta que aparezcan las fotos.']]]};
 // Pantalla de apertura, antes de elegir
 const ini=['Festejo',['#ffdcc8','#2d0610','#ff5fa2','#fffaf6'],4,[0,1],[]];
-const whens=['Mediodía','Tarde','Noche'],extras=['Pelotero','Cama elástica','Jardín','Galería','Comida y bebida','Animación','Música y luces','Decoración'];
+const whens=['Mediodía','Tarde','Noche'];
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,now=new Date(),sat=new Date(now.getFullYear(),now.getMonth(),now.getDate()+60);sat.setDate(sat.getDate()+(6-sat.getDay()));
-const st={type:'',guests:45,date:iso(sat),when:'Tarde',ex:[]};
+const st={type:'',guests:45,date:iso(sat),when:'Tarde'};
 
 $('word').innerHTML=[...'Andiamo'].map((c,i)=>`<span style="--i:${i}" aria-hidden="true">${c}</span>`).join('');const lets=[...$('word').children];
 $('belt').innerHTML=Array(2).fill(['Cumples','15 años','Bautismos','Fin de año','Casamientos','Egresaditos'].map(t=>`<span>${t}</span>`).join('')).join('');
 const fit=()=>{const w=$('word');lets.forEach(l=>l.style.fontVariationSettings='"wdth" 100');w.style.fontSize='100px';const s=lets.reduce((a,l)=>a+l.offsetWidth,0);w.style.fontSize=Math.min(innerWidth*(innerWidth<861?.84:.92)/s*100,innerHeight*.5)+'px'};
 
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);let pal=ini[1].map(hex),shp=4,sz=1;
-for(const b of['types','types2']){$(b).innerHTML=Object.entries(types).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');$(b).onclick=e=>{const k=e.target.dataset.k;if(k){st.type=k;st.when={cumple:'Noche',infantil:'Tarde',quince:'Noche',familia:'Mediodía',empresa:'Noche'}[k];if(!toc)st.ex={cumple:['Música y luces','Comida y bebida'],infantil:['Pelotero','Cama elástica'],quince:['Música y luces','Decoración'],familia:['Jardín','Galería'],empresa:['Comida y bebida','Música y luces']}[k];spin+=5;pick(b==='types2')}}}
+for(const b of['types','types2']){$(b).innerHTML=Object.entries(types).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');$(b).onclick=e=>{const k=e.target.dataset.k;if(k){st.type=k;st.when={cumple:'Noche',infantil:'Tarde',quince:'Noche',familia:'Mediodía',empresa:'Noche'}[k];spin+=5;pick(b==='types2')}}}
 // Al elegir aparece la parte hora por hora. Si se elige desde el formulario, la pantalla no salta.
 function pick(form){const c=$('consulta'),y=c.getBoundingClientRect().top;ui();if(form)scrollBy({top:c.getBoundingClientRect().top-y,behavior:'instant'})}
-$('marca').onclick=()=>{st.type='';if(!toc)st.ex=[];ui()};
+$('marca').onclick=()=>{st.type='';ui()};
 $('when').innerHTML=whens.map(w=>`<button data-k="${w}">${w}</button>`).join('');$('when').onclick=e=>{if(e.target.dataset.k){st.when=e.target.dataset.k;ui()}};
-$('ex').innerHTML=extras.map((x,i)=>`<label for="x-${i}"><input type="checkbox" id="x-${i}"><h3 style="font-size:18px">${x}</h3></label>`).join('');
-$('guests').oninput=e=>{st.guests=+e.target.value;ui()};$('date').onchange=e=>{st.date=e.target.value;ui()};$('ex').onchange=()=>{toc=true;st.ex=extras.filter((x,i)=>$('x-'+i).checked);ui()};
-let mt='',mi=-1,toc=false;
+$('guests').oninput=e=>{st.guests=+e.target.value;ui()};$('date').onchange=e=>{st.date=e.target.value;ui()};
+let mt='',mi=-1;
 function ui(){const t=types[st.type]||ini,g=st.guests;document.body.classList.toggle('ini',!st.type);['--bg','--ink','--acc','--paper'].forEach((k,i)=>root.style.setProperty(k,t[1][i]));
  for(const b of['types','types2'])for(const x of $(b).children)x.setAttribute('aria-pressed',x.dataset.k===st.type);for(const x of $('when').children)x.setAttribute('aria-pressed',x.dataset.k===st.when);
  if(mt!==st.type){mt=st.type;mi=-1;$('mom').innerHTML=t[4].map(m=>`<li><h3>${m[1]}</h3><p>${m[2]}</p></li>`).join('')}
- $('guests').value=g;$('guests').style.setProperty('--v',(g-10)/.65+'%');$('gn').textContent=g;const ch=st.type==='infantil'||st.type==='familia';$('gl2').textContent=ch?'¿Cuántos son, con los chicos?':'¿Cuántos son?';$('date').value=st.date;$('date').min=iso(now);extras.forEach((x,i)=>$('x-'+i).checked=st.ex.includes(x));
+ $('guests').value=g;$('guests').style.setProperty('--v',(g-10)/.65+'%');$('gn').textContent=g;const ch=st.type==='infantil'||st.type==='familia';$('gl2').textContent=ch?'¿Cuántos son, con los chicos?':'¿Cuántos son?';$('date').value=st.date;$('date').min=iso(now);
  const D=st.date?new Date(st.date+'T12:00'):null,ds=D?D.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
  $('dn').textContent=ds?ds[0].toUpperCase()+ds.slice(1)+'.':'Si todavía no sabés, dejala vacía y lo charlamos.';
  $('sum').textContent=`${t[0]} para ${g}`;$('sum2').textContent=`${ds?ds.replace(/ de \d{4}$/,''):'Fecha a definir'}, ${st.when.toLowerCase()}`;
- $('wa').href='https://wa.me/5491123903225?text='+encodeURIComponent(`¡Hola, Andiamo! Quiero consultar por una fecha.\nEvento: ${st.type?t[0]:'a definir'}\nFecha: ${ds||'a definir'}\nMomento: ${st.when}\nPersonas: ${g}${ch?', con los chicos incluidos':''}${st.ex.length?'\nMe interesa: '+st.ex.join(', '):''}\n¿Está disponible? ¿Cuánto sale?`);pile()}
-
-// Pelotero: una pelota por invitado. Coordenadas en un tablero de 640 x 520.
-const pc=$('pit'),pg=pc.getContext('2d'),B=[],BR=29,BW=640,BH=520;let hand=null;
-function pile(){while(B.length<st.guests)B.push({x:60+Math.random()*(BW-120),y:-40-Math.random()*320,vx:0,vy:0,k:B.length%4,a:Math.random()*6});B.length=st.guests;if(calm)for(let i=0;i<300;i++)phys(1/60)}
-function phys(dt){for(const b of B){b.vy+=1500*dt;const w=Math.min(b.x,BW-b.x);if(w<BR*1.6&&b.y<BH-BR*2)b.vx+=(b.x<BW/2?1:-1)*(700+b.k*90)*dt;b.px=b.x;b.py=b.y;if(hand){const dx=b.x-hand.x,dy=b.y-hand.y,d=Math.hypot(dx,dy)||1;if(d<92){const f=(92-d)*34;b.vx+=dx/d*f*dt*8;b.vy+=dy/d*f*dt*8}}b.x+=b.vx*dt;b.y+=b.vy*dt}
- for(let n=0;n<6;n++){for(let i=0;i<B.length;i++){const a=B[i];for(let j=i+1;j<B.length;j++){const c=B[j],dx=c.x-a.x,dy=c.y-a.y;if(Math.abs(dx)>=BR*2||Math.abs(dy)>=BR*2)continue;const d=Math.hypot(dx,dy)||.01;if(d<BR*2){const m=(BR*2-d)/2/d;a.x-=dx*m;a.y-=dy*m;c.x+=dx*m;c.y+=dy*m}}}for(const b of B){b.x=cl(b.x,BR,BW-BR);b.y=Math.min(b.y,BH-BR)}}
- for(const b of B){b.vx=cl((b.x-b.px)/dt*.985,-1400,1400);b.vy=cl((b.y-b.py)/dt*.985,-1400,1400);b.a+=(b.x-b.px)/BR}}
-function pit(dt){const r=Math.min(devicePixelRatio||1,2),w=pc.clientWidth,h=pc.clientHeight;if(pc.width!==(w*r|0)||pc.height!==(h*r|0)){pc.width=w*r;pc.height=h*r}if(!calm){const n=Math.min(3,Math.max(1,Math.round(dt*60)));for(let i=0;i<n;i++)phys(1/60)}
- pg.setTransform(pc.width/BW,0,0,pc.height/BH,0,0);pg.clearRect(0,0,BW,BH);const c=pal.map(p=>`rgb(${p.map(v=>v*255|0)})`),C=[c[0],c[1],c[2],'#fff'];for(const b of B){pg.fillStyle=C[b.k];pg.beginPath();pg.arc(b.x,b.y,BR-.8,0,7);pg.fill();pg.strokeStyle=b.k===1?'rgba(255,255,255,.35)':'rgba(255,255,255,.75)';if(b.k===3)pg.strokeStyle=c[0];pg.lineWidth=5;pg.lineCap='round';pg.beginPath();pg.arc(b.x,b.y,BR*.62,b.a+3.6,b.a+4.6);pg.stroke()}}
-const at=e=>{const r=pc.getBoundingClientRect();hand={x:(e.clientX-r.left)/r.width*BW,y:(e.clientY-r.top)/r.height*BH}};pc.onpointermove=pc.onpointerdown=at;pc.onpointerleave=pc.onpointercancel=()=>hand=null;pc.onpointerup=e=>{if(e.pointerType!=='mouse')hand=null};
+ $('wa').href='https://wa.me/5491123903225?text='+encodeURIComponent(`¡Hola, Andiamo! Quiero consultar por una fecha.\nEvento: ${st.type?t[0]:'a definir'}\nFecha: ${ds||'a definir'}\nMomento: ${st.when}\nPersonas: ${g}${ch?', con los chicos incluidos':''}\n¿Está disponible? ¿Cuánto sale?`)}
 
 const cv=$('gl'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});let U=null,q=1;
 if(gl){const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(P,mk(gl.FRAGMENT_SHADER,$('fs').textContent.trim()));gl.linkProgram(P);
@@ -351,7 +338,6 @@ function frame(t){const dt=Math.min(.25,(t-last)/1000);if(t-last>34)slow++;else 
   gl.uniform3fv(U.B,pal[0]);gl.uniform3fv(U.I,pal[1]);gl.uniform3fv(U.A,pal[2]);gl.drawArrays(gl.TRIANGLES,0,3)}
  if(scrollY<H&&!calm)lets.forEach((l,i)=>{const pull=mx<0?Math.sin(T*1.4-i*.9)*.5:cl(1-Math.abs(mx-(i+.5)/7)*3)*1.5-.45;l._w=(l._w??100)+((100+pull*(innerWidth<861?14:34))-(l._w??100))*Math.min(1,dt*6);l.style.fontVariationSettings=`"wdth" ${l._w.toFixed(1)}`});
  if(nr.top<H&&nr.bottom>0){const[a,b]=ty[3],hr=a+np*(b-a),m=Math.round(hr*12)*5;$('clock').textContent=String((m/60|0)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');let k=0;ty[4].forEach((x,i)=>{if(hr>=x[0])k=i});if(k!==mi){mi=k;[...$('mom').children].forEach((l,i)=>l.classList.toggle('on',i===k))}$('bar').style.transform=`scaleX(${np})`;crowd(np,beat)}
- const pr=pc.getBoundingClientRect();if(pr.top<H&&pr.bottom>0)pit(dt);
  $('flota').classList.toggle('on',scrollY>H*.6);
  requestAnimationFrame(frame)}
 ui();addEventListener('resize',fit);fit();document.fonts?.ready.then(fit);document.fonts?.load('850 100px Anybody').then(fit).catch(()=>{});requestAnimationFrame(frame);
