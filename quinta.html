@@ -83,7 +83,7 @@ footer{background:var(--ink);color:#e0d4f5;font-size:15px;padding-block:28px}foo
 <section class="s faq"><div class="w"><h2>Lo que pregunta todo el mundo</h2><div id="faq"></div></div></section>
 
 <section class="s go" id="visita"><div class="w"><div><h2 class="up">Vénganse a tomar unos mates</h2><p style="margin-top:22px;max-width:34em">Se dan una vuelta, recorren todo y nos preguntan lo que quieran. Una horita, sin compromiso. Los bizcochitos los ponemos nosotros.</p></div>
-<form id="f"><label class="a">¿Quiénes se casan?<input id="who" autocomplete="off" placeholder="Ej.: Lu y Martín"></label><label>¿Qué mes?<select id="fm"></select></label><label>¿Cuántos son?<input id="fg" type="number" min="60" max="220" step="10" value="140"></label><label class="a">¿Cuándo se vienen?<select id="fv"></select></label><a class="btn a" id="wa" target="_blank" rel="noopener">Avisar por WhatsApp</a><p class="a">Se abre WhatsApp con el mensaje ya escrito. Eligen a quién mandárselo y listo.</p></form></div></section>
+<form id="f"><label class="a">¿Quiénes se casan?<input id="who" autocomplete="off" placeholder="Ej.: Lu y Martín"></label><label>¿Qué mes?<select id="fm"></select></label><label>¿Cuántos son?<input id="fg" type="number" min="60" max="220" step="10" value="140"></label><label class="a">¿Cuándo se vienen?<select id="fv"></select></label><a class="btn a" id="wa" target="_blank" rel="noopener">Avisar por WhatsApp</a><p class="a">Se abre WhatsApp con el mensaje ya escrito: lo mandan y listo.</p></form></div></section>
 <footer><div class="w"><span>Quinta Valdelirio es un lugar ficticio, creado como demostración.</span><span>Capacidades, menú y condiciones son de muestra.</span></div></footer>
 
 <script id="fs" type="x-shader">
@@ -267,7 +267,7 @@ $('faq').innerHTML=[['¿Y si se larga a llover?','Tranqui: nos mudamos a la gale
 // Visita
 $('fm').innerHTML=M.map((m,i)=>`<option value="${i}">${m}</option>`).join('');const days=[];for(let d=new Date(),i=0;days.length<8&&i<40;i++){d.setDate(d.getDate()+1);if([3,4,6].includes(d.getDay()))days.push(d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}))}
 $('fv').innerHTML=days.map((d,i)=>`<option value="${i}">${d[0].toUpperCase()+d.slice(1)}</option>`).join('');
-const wa=()=>{$('wa').href='https://wa.me/?text='+encodeURIComponent(`¡Hola!${st.who.trim()?' Somos '+st.who.trim()+'.':''} Nos casamos y queremos ir a ver Valdelirio.\nIríamos el ${days[st.fv]}\nMes del casamiento: ${M[st.fm].toLowerCase()}\nSeríamos unos ${st.fg}`)};
+const wa=()=>{$('wa').href='https://wa.me/5491123903225?text='+encodeURIComponent(`¡Hola!${st.who.trim()?' Somos '+st.who.trim()+'.':''} Nos casamos y queremos ir a ver Valdelirio.\nIríamos el ${days[st.fv]}\nMes del casamiento: ${M[st.fm].toLowerCase()}\nSeríamos unos ${st.fg}`)};
 $('f').oninput=()=>{st.who=$('who').value;st.fm=+$('fm').value;st.fg=$('fg').value;st.fv=+$('fv').value;wa()};$('f').onsubmit=e=>e.preventDefault();
 function ui(){day();document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===st.tab));$('dish').innerHTML=menu[st.tab][1].map((d,i)=>`<li style="--i:${i}"><h3 class="d">${d[0]}</h3><p>${d[1]}</p></li>`).join('');$('who').value=st.who;$('fm').value=st.fm;$('fg').value=st.fg;$('fv').value=st.fv;wa()}
 const start=d=>{if(d&&'fm'in d)Object.assign(st,d);ui()};start();const hot=window.claude?.hot;hot?.snapshot?.(()=>st);if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);

@@ -121,7 +121,7 @@ footer{padding-block:24px;font-size:15px;font-weight:550}
 <div class="f" style="margin:0"><b>Ya que estamos, sumale</b><div class="pk ex" id="ex"></div></div></div>
 <div class="stick pop"><svg id="hall" viewBox="0 0 640 470" role="img" aria-label="Plano del salón con las mesas necesarias"></svg>
 <div class="tot"><div><div id="total" class="big"></div><p id="per"></p></div><a class="btn" id="wa" target="_blank" rel="noopener">Mandar por WhatsApp</a></div>
-<p class="note">Precios de muestra en pesos. Se abre WhatsApp con el mensaje ya escrito, elegís a quién mandárselo y listo.</p></div></div></div></section>
+<p class="note">Precios de muestra en pesos. Se abre WhatsApp con el mensaje ya escrito: lo mandás y listo.</p></div></div></div></section>
 
 <section id="cabina" data-ball=".52,.42,.5"><div class="w up"><h2><span class="l">Subite</span><span class="r2">a la cabina</span></h2>
 <div class="deck"><div class="ctl"><button class="btn" id="play">Dale play</button><div class="types" id="styles" role="group" aria-label="Ritmo"></div></div><div id="seq"></div><p class="note">Tocá los cuadraditos y armate tu propio tema. La bola va con el bombo.</p></div></div></section>
@@ -205,7 +205,7 @@ function ui(){
  const n=Math.ceil(g/10);tabs.forEach((t,i)=>{t.classList.toggle('off',i>=n);[...t.children].forEach((c,k)=>{if(k<10)c.style.opacity=i===n-1&&g%10&&k>=g%10?0:1})});
  const chosen=extras.filter(x=>st.ex.includes(x.id));goal=p.p*g*f+chosen.reduce((s,x)=>s+x.p*(x.per?g:1),0);if(calm||!shown){shown=goal;$('total').textContent=money(goal)}
  $('per').textContent=`${money(goal/g)} por cabeza, ${n} mesas`;
- $('wa').href='https://wa.me/?text='+encodeURIComponent(`¡Hola! Quiero armar una fiesta en Órbita.\nTipo: ${types[st.type][0]}\nFecha: ${ds||'a definir'}\nInvitados: ${g}\nPropuesta: ${p.n}${chosen.length?'\nExtras: '+chosen.map(x=>x.n).join(', '):''}\nPresupuesto estimado: ${money(goal)}`);
+ $('wa').href='https://wa.me/5491123903225?text='+encodeURIComponent(`¡Hola! Quiero armar una fiesta en Órbita.\nTipo: ${types[st.type][0]}\nFecha: ${ds||'a definir'}\nInvitados: ${g}\nPropuesta: ${p.n}${chosen.length?'\nExtras: '+chosen.map(x=>x.n).join(', '):''}\nPresupuesto estimado: ${money(goal)}`);
  document.querySelectorAll('#styles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.style));cells.forEach((r,i)=>r.forEach((c,j)=>c.setAttribute('aria-pressed',!!st.pat[i][j])))}
 $('guests').oninput=e=>{st.guests=+e.target.value;ui()};$('date').onchange=e=>{st.date=e.target.value;ui()};$('pk').onchange=e=>{st.pack=e.target.value;ui()};$('ex').onchange=()=>{st.ex=extras.filter(x=>$('x-'+x.id).checked).map(x=>x.id);ui()};
 
