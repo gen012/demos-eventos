@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-AR"><head><meta charset="utf-8">
 <title>Andiamo Eventos</title>
-<meta name="description" content="Salón de eventos en Adrogué. Cumpleaños infantiles, 15 años, festejos familiares, eventos corporativos y fiestas de fin de año.">
-<meta name="robots" content="noindex">
+<meta name="description" content="Salón de eventos en Retiro 39, Adrogué. Cumpleaños infantiles, 15 años, festejos familiares, eventos corporativos y fiestas de fin de año.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400..800&display=swap">
 <style>
@@ -87,6 +86,9 @@ footer{padding-block:24px;font-size:15px;font-weight:550}
 .foot{flex-direction:column;align-items:stretch}#word{bottom:216px}.lead{top:92px}#mom li{max-width:68vw}.lead p:first-child{max-width:7.5em}.types button{padding:0 14px;flex:1 1 auto}.row{grid-template-columns:minmax(0,1fr);gap:4px;margin-top:14px}.ctl .btn{width:100%}}
 @media(max-width:480px){.ex{grid-template-columns:minmax(0,1fr)}.lead p{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}:root{scroll-behavior:auto}}
+#flota{position:fixed;z-index:5;top:12px;left:50%;display:flex;gap:2px;padding:4px;border-radius:26px;background:var(--ink);color:var(--paper);transform:translate(-50%,-80px);visibility:hidden;transition:transform .45s cubic-bezier(.16,1,.3,1),visibility .45s}#flota.on{transform:translate(-50%,0);visibility:visible}
+#flota a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}#flota a:hover{background:color-mix(in srgb,var(--paper) 16%,transparent)}#flota :focus-visible{outline-color:var(--paper);outline-offset:-4px}
+.foot .btn{white-space:nowrap;flex:none}@media(min-width:861px) and (max-width:1180px){.foot .types{gap:5px;flex-wrap:nowrap}.foot .types button{padding:0 12px;font-size:15px;white-space:nowrap}.foot .btn{padding:0 20px}}
 #lugar{padding-top:0}.esp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(36px,5vw,72px)}
 .esp figure{margin:0;grid-column:span 7;border-radius:28px;overflow:clip;background:var(--bg);display:flex;flex-direction:column}
 .esp figure:nth-child(4n+2),.esp figure:nth-child(4n+3){grid-column:span 5}
@@ -95,11 +97,11 @@ footer{padding-block:24px;font-size:15px;font-weight:550}
 .esp figcaption{padding:22px 28px 28px}.esp h3{font-size:clamp(26px,3vw,40px);line-height:1;margin-bottom:8px}.esp p{font-weight:550;max-width:32em}
 #pit{display:block;width:100%;aspect-ratio:64/52;border-radius:28px;background:color-mix(in srgb,var(--ink) 10%,transparent);touch-action:pan-y;cursor:grab}
 .plan .types{margin-top:4px}.tot h3{font-size:clamp(24px,2.6vw,36px)}
-@media(max-width:860px){nav a:first-child{font-size:17px}.esp figure,.esp figure:nth-child(n){grid-column:1/-1}}
+@media(max-width:860px){nav a:first-child{font-size:17px}#word{bottom:270px}.esp figure,.esp figure:nth-child(n){grid-column:1/-1}}
 </style></head><body>
 <canvas id="gl" aria-hidden="true"></canvas>
-<header class="hero" id="top" data-ball="0,.2,.56"><div class="w up"><nav><a href="#top">Andiamo Eventos</a><a href="#dia">Tu evento</a><a href="#consulta">Consultar fecha</a><a href="#lugar">El salón</a></nav></div>
-<div class="lead up"><p style="margin-left:max(4vw,16px)">Salón de eventos</p><p style="margin-right:max(4vw,16px)">Adrogué</p></div>
+<div id="flota"><a href="#top">Inicio</a><a href="#consulta">Consultar fecha</a></div>
+<header class="hero" id="top" data-ball="0,.2,.56"><div class="w up"><nav><a href="#top">Andiamo Eventos</a></nav></div>
 <h1 id="word" class="big" aria-label="Andiamo"></h1>
 <div class="foot up w"><div class="types" id="types" role="group" aria-label="Tipo de evento"></div><a class="btn" href="#consulta">¿Tenés fecha?</a></div></header>
 
@@ -131,7 +133,7 @@ footer{padding-block:24px;font-size:15px;font-weight:550}
 </div></div></section>
 
 <section class="end" data-ball=".68,-.3,.82"><div class="w up"><h2><span class="l">¿Y?</span><span class="r2">¡Andiamo!</span></h2><a class="btn" href="#consulta">Consultar mi fecha</a></div>
-<footer class="up w"><div style="background:var(--ink);color:var(--paper);padding:16px 22px;border-radius:22px;display:flex;flex-wrap:wrap;gap:6px 24px"><span>Adrogué, zona sur</span><a href="https://www.instagram.com/andiamo.eventos/" target="_blank" rel="noopener">Instagram: @andiamo.eventos</a><span>Página en preparación</span></div></footer></section>
+<footer class="up w"><div style="background:var(--ink);color:var(--paper);padding:16px 22px;border-radius:22px;display:flex;flex-wrap:wrap;gap:6px 24px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Andiamo+Eventos+Retiro+39+Adrogu%C3%A9" target="_blank" rel="noopener">Retiro 39, Adrogué</a><a href="https://www.instagram.com/andiamo.eventos/" target="_blank" rel="noopener">Instagram: @andiamo.eventos</a></div></footer></section>
 
 <script id="fs" type="x-shader">
 precision highp float;
@@ -186,7 +188,7 @@ vec4 guirnalda(vec4 o,vec2 p,float asp){ // luces calidas desenfocadas y dos hil
   for(int j=0;j<2;j++){float fj=float(j),n=1.7+fj*1.1;vec2 g=p*n+vec2(fj*5.3+T*.03,-T*(.05+fj*.03)),id=floor(g),f=fract(g)-.5;f-=(vec2(h(id+2.),h(id+6.))-.5)*.4;
     float a=h(id+fj*9.),r=.12+.17*h(id+11.),d=length(f);if(a>.35)o=mix(o,vec4(mix(A,vec3(1.,.93,.6),h(id+5.)),1.),(smoothstep(r,r-.05,d)*.2+smoothstep(.035,0.,abs(d-r+.03))*.16)*(.55+.45*sin(T*(.6+a)+a*30.)));}
   float ch=step(asp,.75);
-  for(int j=0;j<2;j++){float fj=float(j),L=mix(1.15,.8,ch)+fj*.32,am=mix(.5,.5,ch)-fj*.2,y0=mix(.65,.47,ch)+fj*.05,ox=fj*.47+.012*sin(T*.8+fj*2.);
+  for(int j=0;j<2;j++){float fj=float(j),L=mix(1.15,.8,ch)+fj*.32,am=mix(.5,.5,ch)-fj*.2,y0=mix(.65,.66,ch)+fj*.05,ox=fj*.47+.012*sin(T*.8+fj*2.);
     float xx=p.x+ox,f=fract(xx/L)-.5,y=y0+am*f*f*L*L;o=mix(o,vec4(I,1.),smoothstep(3.5/R.y,0.,abs(p.y-y)/sqrt(1.+4.*am*am*f*f*L*L)-.0025));
     float sp=L/8.,k=floor(xx/sp),xc=(k+.5)*sp,fc=fract(xc/L)-.5;vec2 q=vec2(xx-xc,p.y-(y0+am*fc*fc*L*L));
     float tw=.72+.28*sin(T*2.2+h(vec2(k,fj))*40.)+K*.3,d=length((q+vec2(0,.05))*vec2(1.18,1.));vec3 lz=mix(vec3(1.,.86,.36),vec3(1.,.97,.8),step(.5,h(vec2(k,fj+4.))));
@@ -217,7 +219,7 @@ void main(){
     vec3 d=ry(rx(normalize(vec3(v,-.95-.4*Z)),.18),O*.5);vec2 id,uv;vec3 c0;tile(d,15.,id,uv,c0);
     float H=h(id+3.),w=max(abs(uv.x-.5)*1.25,abs(uv.y-.5));
     float s=smoothstep(.36,.2,w)*step(.42,H)*(.35+.65*h(id+9.))*(.75+.25*sin(T*2.+H*40.));
-    s*=(.5+.5*K)*E*smoothstep(3.6,.3,length(v));o=vec4(mix(vec3(1.),A,step(.72,H)),1.)*s;
+    s*=(.58+.5*K)*E*smoothstep(3.6,.3,length(v));o=vec4(mix(vec3(1.),A,step(.72,H)),1.)*s;
     float rod=smoothstep(.007+2./R.y,.007,abs(v.x))*step(Z,v.y);o=mix(o,vec4(I,1.),rod);
     float cap=smoothstep(2./R.y,0.,max(abs(v.x)-Z*.09,abs(v.y-Z*1.02)-Z*.05));o=mix(o,vec4(I,1.),cap);
     if(r<1.+e){vec3 n=vec3(q,sqrt(max(0.,1.-r*r))),l=ry(rx(n,.18),O),ct;tile(l,30.,id,uv,ct);float j=h(id);
@@ -264,20 +266,21 @@ void main(){
 const $=i=>document.getElementById(i),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 // Cada tipo: nombre, paleta [fondo, tinta, acento, papel], objeto (0 bola de boliche, 1 pelota, 2 torta, 3 lamparita), horario [desde, hasta], momentos
 const types={
+cumple:['Cumpleaños',['#ff4f22','#2d0610','#ffd0e4','#fff1ea'],0,[21,28],[[21,'Van cayendo','Algo fresco en la mano, y el que dijo «salgo en cinco» recién se está bañando.'],[22.6,'A comer','Sale la comida, sale el brindis y alguien pide que hables.'],[24.1,'Todos a la pista','Se apaga la luz, entra el bombo y no queda nadie sentado.'],[26,'La torta','Con el tema a todo lo que da y el que sopla ya sin voz.'],[27.4,'Una más y no jodemos más','Mentira. Siempre hay una más.']]],
 infantil:['Cumple infantil',['#ffb81f','#3b0f33','#ff5a3c','#fff6e2'],1,[16,19],[[16,'Llegan todos juntos','El regalo queda en la mesa, el abrigo en cualquier lado y ya hay tres en el pelotero.'],[16.7,'Jardín a full','Cama elástica por turnos. Los turnos duran lo que duran.'],[17.6,'A merendar','Dos minutos sentados. Tres, si hay papitas.'],[18.2,'¡La torta!','Se apagan las luces, se canta fuerte y alguien sopla la vela antes que el cumpleañero.'],[18.75,'Cinco minutitos más','Los abrigos ya están puestos. Ellos, otra vez en el pelotero.']]],
-quince:['15 años',['#f58fbb','#3d0628','#fff27a','#fff0f6'],0,[21,28],[[21,'Entran los amigos','Fotos en el sillón rosa antes de decir hola.'],[22.5,'Llega ella','Todos los celulares arriba. Tu tía ya está llorando.'],[23.8,'Vals y brindis','Un ratito de emoción, con familia y amigos bien cerca.'],[24.8,'Se arma la pista','Entre 75 se conocen todos, así que bailan todos.'],[27.2,'El último tema','El que siempre termina siendo el anteúltimo.']]],
+quince:['15 años',['#ff5fa2','#33041d','#ffe23f','#fff0f6'],0,[21,28],[[21,'Entran los amigos','Fotos en el sillón rosa antes de decir hola.'],[22.5,'Llega ella','Todos los celulares arriba. Tu tía ya está llorando.'],[23.8,'Vals y brindis','Un ratito de emoción, con familia y amigos bien cerca.'],[24.8,'Se arma la pista','Entre 75 se conocen todos, así que bailan todos.'],[27.2,'El último tema','El que siempre termina siendo el anteúltimo.']]],
 familia:['Festejo familiar',['#ff8163','#360f0a','#ffe6c4','#fff3ec'],2,[12,18],[[12,'Van cayendo','Algo fresco en la galería y los saludos de siempre.'],[13.2,'A la mesa','Todos juntos, que para eso vinieron.'],[14.8,'Sobremesa larga','Los grandes a la sombra, los chicos en el jardín.'],[16.2,'Torta y foto','La de todos, que lleva diez intentos.'],[17.4,'¿Quién maneja?','Nadie se quiere ir, pero alguien tiene que juntar a los chicos.']]],
 empresa:['Corporativo',['#69cb9a','#062a1e','#ffe07a','#effaf2'],3,[20,28],[[20,'Llega el equipo','Sin compu y sin credencial. Algunos se conocen en persona por primera vez.'],[21.4,'Dos palabras','Un gracias por el año, cortito, y arriba las copas.'],[22.6,'A comer y a chusmear','Sistemas con Ventas, Legales con Depósito. Hoy no hay sectores.'],[24.2,'Se arma la pista','Y el más callado de la oficina resulta que baila bárbaro.'],[27,'Lo que pasó, pasó','El lunes nadie vio nada. Hasta que aparezcan las fotos.']]]};
 const whens=['Mediodía','Tarde','Noche'],extras=['Pelotero','Cama elástica','Jardín','Galería','Comida y bebida','Animación','Música y luces','Decoración'];
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,now=new Date(),sat=new Date(now.getFullYear(),now.getMonth(),now.getDate()+60);sat.setDate(sat.getDate()+(6-sat.getDay()));
-const st={type:'infantil',guests:45,date:iso(sat),when:'Tarde',ex:['Pelotero','Cama elástica']};
+const st={type:'cumple',guests:45,date:iso(sat),when:'Noche',ex:['Música y luces','Comida y bebida']};
 
 $('word').innerHTML=[...'Andiamo'].map((c,i)=>`<span style="--i:${i}" aria-hidden="true">${c}</span>`).join('');const lets=[...$('word').children];
 $('belt').innerHTML=Array(2).fill(['Cumples','15 años','Bautismos','Fin de año','Casamientos','Egresaditos'].map(t=>`<span>${t}</span>`).join('')).join('');
 const fit=()=>{const w=$('word');lets.forEach(l=>l.style.fontVariationSettings='"wdth" 100');w.style.fontSize='100px';const s=lets.reduce((a,l)=>a+l.offsetWidth,0);w.style.fontSize=Math.min(innerWidth*.92/s*100,innerHeight*.5)+'px'};
 
-const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);let pal=types.infantil[1].map(hex),shp=1,sz=1;
-for(const b of['types','types2']){$(b).innerHTML=Object.entries(types).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');$(b).onclick=e=>{const k=e.target.dataset.k;if(k){st.type=k;st.when={infantil:'Tarde',quince:'Noche',familia:'Mediodía',empresa:'Noche'}[k];if(!toc)st.ex={infantil:['Pelotero','Cama elástica'],quince:['Música y luces','Decoración'],familia:['Jardín','Galería'],empresa:['Comida y bebida','Música y luces']}[k];spin+=5;ui()}}}
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);let pal=types.cumple[1].map(hex),shp=0,sz=1;
+for(const b of['types','types2']){$(b).innerHTML=Object.entries(types).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');$(b).onclick=e=>{const k=e.target.dataset.k;if(k){st.type=k;st.when={cumple:'Noche',infantil:'Tarde',quince:'Noche',familia:'Mediodía',empresa:'Noche'}[k];if(!toc)st.ex={cumple:['Música y luces','Comida y bebida'],infantil:['Pelotero','Cama elástica'],quince:['Música y luces','Decoración'],familia:['Jardín','Galería'],empresa:['Comida y bebida','Música y luces']}[k];spin+=5;ui()}}}
 $('when').innerHTML=whens.map(w=>`<button data-k="${w}">${w}</button>`).join('');$('when').onclick=e=>{if(e.target.dataset.k){st.when=e.target.dataset.k;ui()}};
 $('ex').innerHTML=extras.map((x,i)=>`<label for="x-${i}"><input type="checkbox" id="x-${i}"><h3 style="font-size:18px">${x}</h3></label>`).join('');
 $('guests').oninput=e=>{st.guests=+e.target.value;ui()};$('date').onchange=e=>{st.date=e.target.value;ui()};$('ex').onchange=()=>{toc=true;st.ex=extras.filter((x,i)=>$('x-'+i).checked);ui()};
@@ -310,7 +313,7 @@ hero.addEventListener('pointerdown',e=>{if(!e.target.closest('a,button'))px=e.cl
 let mx=-1;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;if(px!==null){const d=(e.clientX-px)/innerWidth*7;rot-=d;spin=-d*28;px=e.clientX}});
 const night=$('noche'),balls=[...document.querySelectorAll('[data-ball]')];
 function where(){const y=scrollY,H=innerHeight,asp=innerWidth/H,sm=Math.min(1,asp/1.15),ks=balls.map(b=>{const r=b.getBoundingClientRect(),v=b.dataset.ball.split(',').map(Number);return[r.top+y,v[0]*asp,v[1],v[2]*(b.classList.contains('end')?Math.max(.62,sm):sm)]});
- if(asp<1){ks[0][2]=.24;ks[0][3]=Math.min(.4,asp*.8);ks[1][1]=asp*.55;ks[1][2]=-.3;ks[1][3]=.4}
+ if(asp<1){ks[0][2]=.36;ks[0][3]=Math.min(.4,asp*.8);ks[1][1]=asp*.55;ks[1][2]=-.3;ks[1][3]=.4}
  const nt=night.offsetTop,nx=asp>1?asp*.68:asp*.66,nz=asp>1?.34:.2,ny=asp>1?.36:.06;
  const F=[ks[0],[nt,nx,ny,nz],[nt+(night.offsetHeight-H)*.55,nx,ny+.04,nz*1.25],[nt+night.offsetHeight-H,nx,ny,nz],ks[1]];
  let i=0;while(i<F.length-2&&y>=F[i+1][0])i++;const a=F[i],b=F[i+1],k=cl((y-a[0])/(b[0]-a[0]||1)),e=k*k*(3-2*k);return[1,2,3].map(j=>a[j]+(b[j]-a[j])*e)}
@@ -341,6 +344,7 @@ function frame(t){const dt=Math.min(.25,(t-last)/1000);if(t-last>34)slow++;else 
  if(scrollY<H&&!calm)lets.forEach((l,i)=>{const pull=mx<0?Math.sin(T*1.4-i*.9)*.5:cl(1-Math.abs(mx-(i+.5)/7)*3)*1.5-.45;l._w=(l._w??100)+((100+pull*34)-(l._w??100))*Math.min(1,dt*6);l.style.fontVariationSettings=`"wdth" ${l._w.toFixed(1)}`});
  if(nr.top<H&&nr.bottom>0){const[a,b]=ty[3],hr=a+np*(b-a),m=Math.round(hr*12)*5;$('clock').textContent=String((m/60|0)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');let k=0;ty[4].forEach((x,i)=>{if(hr>=x[0])k=i});if(k!==mi){mi=k;[...$('mom').children].forEach((l,i)=>l.classList.toggle('on',i===k))}$('bar').style.transform=`scaleX(${np})`;crowd(np,beat)}
  const pr=pc.getBoundingClientRect();if(pr.top<H&&pr.bottom>0)pit(dt);
+ $('flota').classList.toggle('on',scrollY>H*.6);
  requestAnimationFrame(frame)}
 ui();addEventListener('resize',fit);fit();document.fonts?.ready.then(fit);document.fonts?.load('850 100px Anybody').then(fit).catch(()=>{});requestAnimationFrame(frame);
 }</script></body></html>
